@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Nonogram Auto-Solver",
+  "version": "1.0",
+  "description": "Extracts nonogram clues and fills the grid automatically.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.nonograms.org/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.nonograms.org/nonograms/i/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
